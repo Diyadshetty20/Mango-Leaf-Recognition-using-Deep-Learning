@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+
+    <title>Mango Leaf Classifier</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+       body {
+    font-family: 'Open Sans', sans-serif;
+}
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+          
+            background-color: #ffffff;
+            color: #333;
+            width: 100%;
+            
+
+        }
+        
+        .container {
+    width: 100%; /* Ensure full width */
+    padding: 0; /* Remove any default padding */
+    margin: 0; /* Remove any default margin */
+}
+        
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            
+            margin-top: 50px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-align: center;
+            color: orange;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        
+
+        /* Navigation Bar Styling */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: orange;
+            padding: 10px 0;
+            position: absolute;
+            top: 150px;
+            width: 100%;
+            margin: 0;
+        }
+
+        .navbar a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .navbar a:hover {
+            background-color: #45a049;
+        }
+
+        .content {
+            margin-top: 200px;
+            text-align: center;
+        }
+
+        p.description {
+            font-size: 1.2em;
+            max-width: 600px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+
+        /* About Section Styling */
+       .about-section {
+    margin-top: 2450px; /* Increase the margin-top to push it further down */
+    padding: 30px;
+    text-align: center;
+    background-color: #f9f9f9;
+    width: 100%;
+}
+
+
+        .about-section h2 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            font-size: 1.5em;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+.list-guides-intro {
+    
+    display: flex; /* Use Flexbox */
+    justify-content: space-around; /* Distribute space evenly */
+    list-style-type: none;
+    padding: 0;
+    margin: 20px 0; /* Add margin for spacing */
+}
+
+.list-guides-intro li {
+    flex: 1; /* Allow each item to grow and fill the available space */
+    text-align: center;
+    margin: 10px; /* Adjust margin for spacing */
+}
+
+.theme--green {
+    background-color: #e0f7fa; /* Light green background */
+    border-radius: 10px;
+    padding: 20px;
+}
+
+
+.guides-section {
+    width: 80%;
+    margin: 100px auto; /* Center the container horizontally */
+    padding: 20px;
+    background-color: #f9f9f9; /* Light background for contrast */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.guides-list {
+    display: flex; /* Flexbox for horizontal layout */
+    flex-wrap: wrap; /* Wrap items to next line if needed */
+    justify-content: center; /* Center items */
+}
+
+.guides-list__item {
+    flex: 1 1 calc(50% - 40px); /* Two items per row with some margin */
+    margin: 20px; /* Margin between items */
+    background-color: #ffffff; /* White background for items */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for items */
+    padding: 20px; /* Inner padding */
+}
+
+.primary-content {
+    margin-bottom: 15px; /* Space below primary content */
+}
+
+.secondary-content {
+    text-align: center; /* Center the icon and links */
+}
+
+.icon-circle {
+    display: inline-block;
+    width: 50px; /* Fixed size for icons */
+    height: 50px; /* Fixed size for icons */
+    line-height: 50px; /* Center the icon vertically */
+    border-radius: 50%; /* Circular icons */
+    background-color: #fff9c4; /* Light background for icons */
+    color: #00796b; /* Icon color */
+    font-size: 24px; /* Icon size */
+}
+
+
+
+/* New Section Styling */
+        /* .classifier-section {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .classifier-section h2 {
+            color: orange;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .classifier-section button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            font-size: 1.2em;
+            border-radius: 5px;
+        }
+
+        .classifier-section button:hover {
+            background-color: #45a049;
+        } */
+
+      
+
+     .form-container {
+    /* margin-top: 10px; */
+    background-color: #fff9c4;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    height: 350px; /* Increase the height here */
+    width: 35%; /* Adjust the width as needed */
+    max-width: 100%; /* Remove the max-width restriction */
+    text-align: center;
+    border: 10px solid orange; /* Add the orange boundary */
+}
+
+
+.form-container label {
+  
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 30px;
+    display: block;
+}
+
+.form-container input[type="file"] {
+    display: block;
+    margin-left: 130px;
+    margin-bottom: 50px;
+    font-size: 1.2em;
+}
+
+.form-container button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-container button:hover {
+    background-color: #45a049;
+}
+
+.form-container label {
+    color: black;
+    font-size: 2em; /* Adjust the font size as needed */
+}
+
+
+/* Result Container Styling */
+/* .result-container {
+    margin-top: 40px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%; 
+    max-width: 100%; 
+}
+
+.result-container h2 {
+    font-size: 1.5em;
+    color: orange; 
+
+.result-container img {
+    margin-top: 15px;
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+} 
+*/
+
+
+.footer {
+    margin-top: 100px;
+
+    background-color: orange;
+    color: white;
+    font-size: large;
+    text-align: center;
+    padding: 20px;
+    position: relative; /* Ensure it stays at the bottom of the content */
+    width: 100%;
+    bottom: 0;
+}
+
+.footer p {
+    margin: 6px 0; /* Adjust spacing between paragraphs */
+}
+
+
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Mango Leaf Classifier</h1>
+
+        <!-- Navigation Bar -->
+        <div class="navbar">
+            <a href="#about">About</a>
+            <a href="#how-it-works">How it Works</a>
+            <a href="#classifier">Classifier</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+    <!-- About Section -->
+    <div id="about" class="about-section">
+        <h2>Unlock the Secrets of Mango Species with a Single Leaf</h2>
+        <p>
+            Welcome to the Mango Species Recognition System.<br> This project is designed to classify three distinct mango species namely Kalapady, Banana
+            Mango, and Black Mango using their leaves.<br> Leveraging deep learning technology, this project analyzes leaf images to
+            accurately identify the mango species. Simply upload a leaf image, and our model will predict the species for you.
+        </p>
+    </div>
+
+<section>
+    <div class="container">
+        <ul class="list-guides-intro list-centered list--reset clear">
+            <li class="g--third theme--green"
+                style="background-color: #fff9c4; padding: 20px; border-radius: 8px; margin: 10px;">
+                <a class="themed">
+                    <span class="icon-circle--large themed--background"><i class="icon icon-butterfly3"></i></span>
+                    <h3 class="large text-divider">Deep<br>Learning</h3>
+                </a>
+                <p>Uses VGG16 for Mango Species Classification which is a pre-trained version of Convolutional Neural
+                    Network</p>
+            </li>
+            <li class="g--third theme--green"
+                style="background-color: #fff9c4; padding: 20px; border-radius: 8px; margin: 10px;">
+                <a class="themed">
+                    <span class="icon-circle--large themed--background"><i class="icon icon-pipette2"></i></span>
+                    <h3 class="large text-divider">Three<br>Species</h3>
+                </a>
+                <p>Classifies Three Species namely Kalapady, Banana Mango and Black Mango</p>
+            </li>
+            <li class="g--third theme--green g--last"
+                style="background-color: #fff9c4; padding: 20px; border-radius: 8px; margin: 10px;">
+                <a class="themed">
+                    <span class="icon-circle--large themed--background"><i class="icon icon-vehicle50"></i></span>
+                    <h3 class="large text-divider">Additional<br>Details</h3>
+                </a>
+                <p>Provides detailed information about the currently classified mango species, including its habitat and other relevant characteristics.</p>
+            </li>
+        </ul>
+    </div>
+</section>
+
+
+
+
+
+<section class="styleguide__guides-section">
+    <div id = "how-it-works" class="guides-section"
+        style="background-color: orange; ">
+        <header class="container" style="text-align: center;">
+            <h2 id="modus-operandi" class="xxlarge" style="color: white;">How it Works</h2>
+            <p style="color: white;">
+                By analyzing the uploaded image of the mango leaf, the model identifies the corresponding species and
+                provides relevant information about that particular mango species.
+            </p>
+        </header>
+        <ul class="guides-list container-medium" style="list-style-type: none; padding: 0; text-align: center;">
+            <li class="guides-list__item g--half theme--orange"
+                style="background-color: white; padding: 20px; margin: 10px; border-radius: 8px;">
+                <div class="primary-content">
+                    <h3 class="xlarge">
+                        <a class="themed">Click a picture</a>
+                    </h3>
+                    <p>
+                        Click an image of the mango leaf you want to classify and save it in your phone's gallery or
+                        laptop.
+                    </p>
+                </div>
+                <div class="secondary-content">
+                    <span class="icon-circle themed--background"><i class="icon">1</i></span>
+                </div>
+            </li>
+            <li class="guides-list__item g--half theme--orange g--last"
+                style="background-color: white; padding: 20px; margin: 10px; border-radius: 8px;">
+                <div class="primary-content">
+                    <h3 class="xlarge">
+                        <a class="themed">Upload the picture</a>
+                    </h3>
+                    <p>
+                        Press the "Upload" button to upload the picture.
+                    </p>
+                </div>
+                <div class="secondary-content">
+                    <span class="icon-circle themed--background"><i class="icon">2</i></span>
+                </div>
+            </li>
+            <li class="guides-list__item g--half theme--orange"
+                style="background-color: white; padding: 20px; margin: 10px; border-radius: 8px;">
+                <div class="primary-content">
+                    <h3 class="xlarge">
+                        <a class="themed">Press the "Classify" Button</a>
+                    </h3>
+                    <p>
+                        When you press the "Classify" button, a new page will open displaying the name of the classified
+                        leaf along with detailed information about the mango species.
+                    </p>
+                </div>
+                <div class="secondary-content">
+                    <span class="icon-circle themed--background"><i class="icon">3</i></span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+
+
+
+
+<div id = "classifier" class="container">
+    <!-- Form Container -->
+    <div class="form-container">
+        <form method="POST" enctype="multipart/form-data">
+            <label for="file">Upload a leaf image:</label>
+            <input type="file" name="file" id="file" accept="image/*" required>
+            <button type="submit">Classify</button>
+        </form>
+    </div>
+
+    <!-- Result Container -->
+    {% if prediction %}
+    <div class="result-container">
+        <h2 >Prediction: {{ prediction }}</h2>
+        <img src="{{ url_for('static', filename='uploads/' + img_path) }}" alt="Uploaded Image">
+    </div>
+    {% endif %}
+</div>
+<div id="contact" class="footer">
+    <p>Designed by</p>
+    <br>
+    <p>Dalina Castelino (4NM21IS039)</p>
+    <p>Diya D Shetty (4NM21IS045)</p>
+    <p>Harshita (4NM21IS051)</p>
+    <p>Hephzibah (4NM21IS053)</p>
+    <br>
+    <p>Guide</p>
+    <br>
+    <p>Dr. Ravi B<br>Associate Professor</p>
+</div>
+
+        
+    </div>
+</body>
+
+</html>
